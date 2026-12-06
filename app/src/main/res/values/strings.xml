@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Quebra-Cabeça em Blocos</string>
+    <string name="titulo_inicio">Quebra-Cabeça em Blocos</string>
+    <string name="subtitulo_inicio">Projeto criado. As telas do jogo entram aqui.</string>
+</resources>
