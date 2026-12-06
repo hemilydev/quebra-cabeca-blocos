@@ -32,4 +32,6 @@
     <string name="desistir_titulo">Desistir da partida?</string>
     <string name="desistir_mensagem">A partida termina com a pontuação atual.</string>
     <string name="continuar_jogando">Continuar jogando</string>
+    <string name="partida_enviada">Partida registrada no ranking!</string>
+    <string name="partida_nao_enviada">Sem conexão: a partida não foi enviada, mas o recorde foi salvo.</string>
 </resources>

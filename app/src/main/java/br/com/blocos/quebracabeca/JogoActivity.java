@@ -13,13 +13,20 @@ import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import br.com.blocos.quebracabeca.databinding.ActivityJogoBinding;
 import br.com.blocos.quebracabeca.model.Peca;
+import br.com.blocos.quebracabeca.rede.ApiClient;
+
+
 
 public class JogoActivity extends AppCompatActivity {
     private static final String TAG = "JogoActivity";
@@ -472,9 +479,45 @@ public class JogoActivity extends AppCompatActivity {
 
         Log.d(TAG, "Fim de partida: pontos=" + pontos + ", duracao=" + duracao
                 + "s, novoRecorde=" + novoRecorde);
-        // TODO (Gabriel): enviar a partida ao WebService com o apelido, pontos, duracao e novoRecorde
+        enviarPartida(duracao, novoRecorde);
 
         mostrarFimDeJogo(novoRecorde);
+    }
+
+    // Manda a partida para o WebService (POST com JSON)
+    private void enviarPartida(int duracao, boolean novoRecorde) {
+        String apelido = getSharedPreferences(Preferencias.ARQUIVO, MODE_PRIVATE)
+                .getString(Preferencias.CHAVE_APELIDO, "");
+        if (apelido.isEmpty()) {
+            apelido = "Jogador";
+        }
+
+        try {
+            JSONObject json = new JSONObject();
+            json.put("jogador", apelido);
+            json.put("grupo", ApiClient.GRUPO);
+            json.put("pontuacao", pontos);
+            json.put("duracao", duracao);
+            json.put("novoRecorde", novoRecorde);
+
+            ApiClient.post("jogadas.php", json.toString(), new ApiClient.Callback() {
+                @Override
+                public void onSuccess(String resposta) {
+                    if (isFinishing() || isDestroyed()) return;
+                    Toast.makeText(JogoActivity.this, R.string.partida_enviada,
+                            Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onError(String mensagem) {
+                    if (isFinishing() || isDestroyed()) return;
+                    Toast.makeText(JogoActivity.this, R.string.partida_nao_enviada,
+                            Toast.LENGTH_LONG).show();
+                }
+            });
+        } catch (JSONException erro) {
+            Log.e(TAG, "Erro ao montar o JSON: " + erro.getMessage());
+        }
     }
 
     private void mostrarFimDeJogo(boolean novoRecorde) {
