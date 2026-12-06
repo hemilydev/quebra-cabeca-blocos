@@ -5,4 +5,10 @@
     <color name="fundo">#F5F9FC</color>
     <color name="ink">#193248</color>
     <color name="sub_ink">#637887</color>
+    <color name="tabuleiro">#3E2723</color>
+    <color name="casa_vazia">#5D4037</color>
+    <color name="area_pecas">#EFEBE9</color>
+    <color name="bloco">#FFB300</color>
+    <color name="peca_selecionada">#D7CCC8</color>
+    <color name="previa">#FFE082</color>
 </resources>

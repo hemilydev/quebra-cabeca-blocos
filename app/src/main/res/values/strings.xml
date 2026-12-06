@@ -2,4 +2,10 @@
     <string name="app_name">Quebra-Cabeça em Blocos</string>
     <string name="titulo_inicio">Quebra-Cabeça em Blocos</string>
     <string name="subtitulo_inicio">Projeto criado. As telas do jogo entram aqui.</string>
+    <!-- Tela do jogo -->
+    <string name="pontos">Pontos: %1$d</string>
+    <string name="recorde">Recorde: %1$d</string>
+    <string name="desistir">Desistir</string>
+    <string name="escolha_peca">Escolha uma peça primeiro</string>
+    <string name="nao_cabe">A peça não cabe aqui</string>
 </resources>
