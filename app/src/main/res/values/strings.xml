@@ -21,6 +21,7 @@
     <string name="combo_excelente">Excelente!</string>
     <string name="combo_incrivel">Incrível!</string>
     <string name="combo_espetacular">Espetacular!</string>
+    <string name="voltar">Voltar</string>
     <!-- Fim de jogo -->
     <string name="fim_titulo">Fim de jogo</string>
     <string name="fim_pontos">Você fez %1$d pontos.</string>
@@ -32,6 +33,7 @@
     <string name="continuar_jogando">Continuar jogando</string>
     <string name="partida_enviada">Partida registrada no ranking!</string>
     <string name="partida_nao_enviada">Sem conexão: a partida não foi enviada, mas o recorde foi salvo.</string>
+    <string name="partida_encerrada">Partida encerrada com %1$d pontos.</string>
     <!-- Histórico -->
     <string name="item_pontos">%1$d pts</string>
     <string name="item_detalhes">%1$s · %2$ds</string>

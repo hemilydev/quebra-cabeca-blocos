@@ -63,7 +63,9 @@
             android:backgroundTint="@color/tabuleiro"
             android:padding="14dp"
             android:text="@string/modo_classico"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:textColor="@color/white" />
+
 
         <Button
             android:id="@+id/btnAventura"
@@ -73,7 +75,8 @@
             android:backgroundTint="@color/casa_vazia"
             android:padding="14dp"
             android:text="@string/modo_aventura"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:textColor="@color/white" />
 
         <Button
             android:id="@+id/btnHistorico"

@@ -20,6 +20,7 @@ import android.view.animation.AnimationUtils;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -88,8 +89,25 @@ public class JogoActivity extends AppCompatActivity {
         inicioPartida = System.currentTimeMillis();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Relê as opções ao voltar da tela de Configurações
+        carregarConfiguracoes();
+    }
+
     private void configurarAcoes() {
-        binding.btnDesistir.setOnClickListener(v -> confirmarDesistencia());
+        binding.btnVoltar.setOnClickListener(v -> confirmarDesistencia());
+        binding.btnConfiguracoesJogo.setOnClickListener(v ->
+                startActivity(new Intent(this, ConfiguracoesActivity.class)));
+
+        // O botão "voltar" do próprio celular também pergunta antes de sair
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                confirmarDesistencia();
+            }
+        });
     }
 
     private void carregarRecorde() {
@@ -424,7 +442,7 @@ public class JogoActivity extends AppCompatActivity {
         // Se nenhuma peça cabe mais, a partida acaba (espera 1 s para o jogador ver o tabuleiro)
         if (!algumaPecaCabe()) {
             partidaEncerrada = true;
-            handler.postDelayed(this::encerrarPartida, 1000);
+            handler.postDelayed(() -> encerrarPartida(false), 1000);
         }
     }
 
@@ -545,18 +563,21 @@ public class JogoActivity extends AppCompatActivity {
                 .setMessage(R.string.desistir_mensagem)
                 .setPositiveButton(R.string.desistir, (dialog, botao) -> {
                     partidaEncerrada = true;
-                    encerrarPartida();
+                    encerrarPartida(true);
                 })
                 .setNegativeButton(R.string.continuar_jogando, null)
                 .show();
     }
 
-    private void encerrarPartida() {
+    // desistiu = true quando o jogador saiu pela seta ou pelo voltar do celular
+    private void encerrarPartida(boolean desistiu) {
         int duracao = (int) ((System.currentTimeMillis() - inicioPartida) / 1000);
         boolean novoRecorde = pontos > recorde;
-        Log.d(TAG, "encerrarPartida chamado. novoRecorde=" + novoRecorde);
-        tocar(novoRecorde ? somRecorde : somFim);
-        vibrar(300);
+        Log.d(TAG, "encerrarPartida chamado. novoRecorde=" + novoRecorde + ", desistiu=" + desistiu);
+        if (!desistiu) {
+            tocar(novoRecorde ? somRecorde : somFim);
+            vibrar(300);
+        }
 
         if (novoRecorde) {
             recorde = pontos;
@@ -568,7 +589,14 @@ public class JogoActivity extends AppCompatActivity {
                 + "s, novoRecorde=" + novoRecorde);
         enviarPartida(duracao, novoRecorde);
 
-        mostrarFimDeJogo(novoRecorde);
+        if (desistiu) {
+            // Desistiu: registra a partida e volta para a tela inicial
+            Toast.makeText(this, getString(R.string.partida_encerrada, pontos),
+                    Toast.LENGTH_SHORT).show();
+            finish();
+        } else {
+            mostrarFimDeJogo(novoRecorde);
+        }
     }
 
     // Manda a partida para o WebService (POST com JSON)
