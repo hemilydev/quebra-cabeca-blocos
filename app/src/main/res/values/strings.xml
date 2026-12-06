@@ -43,4 +43,10 @@
     <string name="historico_vazio">Ainda não há partidas registradas. Jogue uma partida no modo Clássico!</string>
     <string name="historico_erro">Não foi possível carregar o histórico. Verifique sua conexão.</string>
     <string name="tentar_novamente">Tentar novamente</string>
+    <!-- Configurações -->
+    <string name="configuracoes">Configurações</string>
+    <string name="apelido">Apelido</string>
+    <string name="sons">Sons</string>
+    <string name="vibracao">Vibração</string>
+    <string name="configuracoes_salvas">Apelido salvo!</string>
 </resources>

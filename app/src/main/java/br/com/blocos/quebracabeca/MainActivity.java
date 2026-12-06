@@ -44,7 +44,7 @@ public class MainActivity extends AppCompatActivity {
         binding.btnAventura.setOnClickListener(v ->
                 Toast.makeText(this, R.string.em_breve, Toast.LENGTH_SHORT).show());
         binding.btnHistorico.setOnClickListener(v -> abrir(HistoricoActivity.class));
-        binding.txtApelido.setOnClickListener(v -> pedirApelido());
+        binding.btnConfiguracoes.setOnClickListener(v -> abrir(ConfiguracoesActivity.class));
     }
 
     private void abrir(Class<?> activity) {
