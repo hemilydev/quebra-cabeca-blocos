@@ -8,4 +8,17 @@
     <string name="desistir">Desistir</string>
     <string name="escolha_peca">Escolha uma peça primeiro</string>
     <string name="nao_cabe">A peça não cabe aqui</string>
+    <string name="combo_otimo">Ótimo!</string>
+    <string name="combo_excelente">Excelente!</string>
+    <string name="combo_incrivel">Incrível!</string>
+    <string name="combo_espetacular">Espetacular!</string>
+    <!-- Fim de jogo -->
+    <string name="fim_titulo">Fim de jogo</string>
+    <string name="fim_pontos">Você fez %1$d pontos.</string>
+    <string name="fim_novo_recorde">🏆 Novo recorde!</string>
+    <string name="jogar_novamente">Jogar novamente</string>
+    <string name="voltar_inicio">Início</string>
+    <string name="desistir_titulo">Desistir da partida?</string>
+    <string name="desistir_mensagem">A partida termina com a pontuação atual.</string>
+    <string name="continuar_jogando">Continuar jogando</string>
 </resources>

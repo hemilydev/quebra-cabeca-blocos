@@ -1,12 +1,20 @@
 package br.com.blocos.quebracabeca;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.LinearLayout;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -14,13 +22,16 @@ import br.com.blocos.quebracabeca.databinding.ActivityJogoBinding;
 import br.com.blocos.quebracabeca.model.Peca;
 
 public class JogoActivity extends AppCompatActivity {
+    private static final String TAG = "JogoActivity";
     private static final int TAMANHO = 8;
     private static final int VAZIO = 0;
     private static final int BLOCO = 1;
     private static final int TAMANHO_BLOCO_PECA = 18; // em dp, tamanho do quadradinho na faixa de baixo
     private static final int MARGEM_BLOCO_PECA = 1;   // em dp
+    private static final int PONTOS_POR_LINHA = 10;
 
     private ActivityJogoBinding binding;
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private final int[][] tabuleiro = new int[TAMANHO][TAMANHO];
     private final View[][] casas = new View[TAMANHO][TAMANHO];
     private final Peca[] pecas = new Peca[3];
@@ -29,6 +40,8 @@ public class JogoActivity extends AppCompatActivity {
     private int previaColuna = -1;
     private int pontos = 0;
     private int recorde = 0;
+    private long inicioPartida;
+    private boolean partidaEncerrada = false;
 
     // Posição do dedo e do centro da peça quando o arraste começou
     private float toqueInicialX;
@@ -47,9 +60,26 @@ public class JogoActivity extends AppCompatActivity {
         binding.getRoot().setClipChildren(false);
         binding.layoutPecas.setClipChildren(false);
 
+        carregarRecorde();
         montarTabuleiro();
         gerarPecas();
         atualizarPlacar();
+        configurarAcoes();
+        inicioPartida = System.currentTimeMillis();
+    }
+
+    private void configurarAcoes() {
+        binding.btnDesistir.setOnClickListener(v -> confirmarDesistencia());
+    }
+
+    private void carregarRecorde() {
+        SharedPreferences prefs = getSharedPreferences(Preferencias.ARQUIVO, MODE_PRIVATE);
+        recorde = prefs.getInt(Preferencias.CHAVE_RECORDE, 0);
+    }
+
+    private void salvarRecorde() {
+        SharedPreferences prefs = getSharedPreferences(Preferencias.ARQUIVO, MODE_PRIVATE);
+        prefs.edit().putInt(Preferencias.CHAVE_RECORDE, recorde).apply();
     }
 
     private void montarTabuleiro() {
@@ -130,7 +160,7 @@ public class JogoActivity extends AppCompatActivity {
 
     // Recebe os eventos do dedo sobre uma das 3 peças
     private boolean arrastarPeca(View espaco, int indice, MotionEvent evento) {
-        if (pecas[indice] == null) {
+        if (partidaEncerrada || pecas[indice] == null) {
             return false;
         }
 
@@ -283,6 +313,13 @@ public class JogoActivity extends AppCompatActivity {
         }
 
         pontos += peca.getQuantidadeBlocos();
+
+        int removidas = limparLinhasEColunas();
+        if (removidas > 0) {
+            pontos += PONTOS_POR_LINHA * removidas * removidas;
+            mostrarMensagemCombo(removidas);
+        }
+
         pecas[pecaSelecionada] = null;
         pecaSelecionada = -1;
 
@@ -292,6 +329,94 @@ public class JogoActivity extends AppCompatActivity {
             desenharPecas();
         }
         atualizarPlacar();
+
+        // Se nenhuma peça cabe mais, a partida acaba (espera 1 s para o jogador ver o tabuleiro)
+        if (!algumaPecaCabe()) {
+            partidaEncerrada = true;
+            handler.postDelayed(this::encerrarPartida, 1000);
+        }
+    }
+
+    // Procura linhas e colunas cheias, apaga todas e devolve quantas foram
+    private int limparLinhasEColunas() {
+        boolean[] linhaCheia = new boolean[TAMANHO];
+        boolean[] colunaCheia = new boolean[TAMANHO];
+        int total = 0;
+
+        for (int linha = 0; linha < TAMANHO; linha++) {
+            boolean cheia = true;
+            for (int coluna = 0; coluna < TAMANHO; coluna++) {
+                if (tabuleiro[linha][coluna] == VAZIO) {
+                    cheia = false;
+                }
+            }
+            linhaCheia[linha] = cheia;
+            if (cheia) {
+                total++;
+            }
+        }
+
+        for (int coluna = 0; coluna < TAMANHO; coluna++) {
+            boolean cheia = true;
+            for (int linha = 0; linha < TAMANHO; linha++) {
+                if (tabuleiro[linha][coluna] == VAZIO) {
+                    cheia = false;
+                }
+            }
+            colunaCheia[coluna] = cheia;
+            if (cheia) {
+                total++;
+            }
+        }
+
+        // Apaga depois de conferir tudo, para uma linha e uma coluna que se cruzam contarem as duas
+        for (int linha = 0; linha < TAMANHO; linha++) {
+            for (int coluna = 0; coluna < TAMANHO; coluna++) {
+                if (linhaCheia[linha] || colunaCheia[coluna]) {
+                    tabuleiro[linha][coluna] = VAZIO;
+                    atualizarCasa(linha, coluna);
+                }
+            }
+        }
+        return total;
+    }
+
+    private void mostrarMensagemCombo(int removidas) {
+        if (removidas < 2) {
+            return;
+        }
+        int mensagem;
+        if (removidas == 2) {
+            mensagem = R.string.combo_otimo;
+        } else if (removidas == 3) {
+            mensagem = R.string.combo_excelente;
+        } else if (removidas == 4) {
+            mensagem = R.string.combo_incrivel;
+        } else {
+            mensagem = R.string.combo_espetacular;
+        }
+
+        binding.txtMensagem.setText(mensagem);
+        binding.txtMensagem.setVisibility(View.VISIBLE);
+        binding.txtMensagem.startAnimation(AnimationUtils.loadAnimation(this, R.anim.zoom_in));
+        handler.postDelayed(this::esconderMensagem, 1500);
+    }
+
+    private void esconderMensagem() {
+        Animation saida = AnimationUtils.loadAnimation(this, R.anim.fade_out);
+        saida.setAnimationListener(new Animation.AnimationListener() {
+            @Override
+            public void onAnimationStart(Animation animation) { }
+
+            @Override
+            public void onAnimationEnd(Animation animation) {
+                binding.txtMensagem.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onAnimationRepeat(Animation animation) { }
+        });
+        binding.txtMensagem.startAnimation(saida);
     }
 
     private boolean todasUsadas() {
@@ -303,6 +428,77 @@ public class JogoActivity extends AppCompatActivity {
         return true;
     }
 
+    // Testa cada peça restante em cada casa do tabuleiro
+    private boolean algumaPecaCabe() {
+        for (Peca peca : pecas) {
+            if (peca == null) {
+                continue;
+            }
+            for (int linha = 0; linha < TAMANHO; linha++) {
+                for (int coluna = 0; coluna < TAMANHO; coluna++) {
+                    if (cabe(peca, linha, coluna)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private void confirmarDesistencia() {
+        if (partidaEncerrada) {
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.desistir_titulo)
+                .setMessage(R.string.desistir_mensagem)
+                .setPositiveButton(R.string.desistir, (dialog, botao) -> {
+                    partidaEncerrada = true;
+                    encerrarPartida();
+                })
+                .setNegativeButton(R.string.continuar_jogando, null)
+                .show();
+    }
+
+    private void encerrarPartida() {
+        int duracao = (int) ((System.currentTimeMillis() - inicioPartida) / 1000);
+        boolean novoRecorde = pontos > recorde;
+
+        if (novoRecorde) {
+            recorde = pontos;
+            salvarRecorde();
+            atualizarPlacar();
+        }
+
+        Log.d(TAG, "Fim de partida: pontos=" + pontos + ", duracao=" + duracao
+                + "s, novoRecorde=" + novoRecorde);
+        // TODO (Gabriel): enviar a partida ao WebService com o apelido, pontos, duracao e novoRecorde
+
+        mostrarFimDeJogo(novoRecorde);
+    }
+
+    private void mostrarFimDeJogo(boolean novoRecorde) {
+        String mensagem = getString(R.string.fim_pontos, pontos);
+        if (novoRecorde) {
+            mensagem += "\n\n" + getString(R.string.fim_novo_recorde);
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.fim_titulo)
+                .setMessage(mensagem)
+                .setCancelable(false)
+                .setPositiveButton(R.string.jogar_novamente, (dialog, botao) -> jogarNovamente())
+                .setNegativeButton(R.string.voltar_inicio, (dialog, botao) -> finish())
+                .show();
+    }
+
+    // Abre uma partida nova e fecha a atual, como no jogo da memória da Aula 13
+    private void jogarNovamente() {
+        Intent i = new Intent(this, JogoActivity.class);
+        startActivity(i);
+        finish();
+    }
+
     private void atualizarCasa(int linha, int coluna) {
         int cor = tabuleiro[linha][coluna] == VAZIO ? R.color.casa_vazia : R.color.bloco;
         casas[linha][coluna].setBackgroundColor(ContextCompat.getColor(this, cor));
@@ -311,6 +507,12 @@ public class JogoActivity extends AppCompatActivity {
     private void atualizarPlacar() {
         binding.txtPontos.setText(getString(R.string.pontos, pontos));
         binding.txtRecorde.setText(getString(R.string.recorde, recorde));
+    }
+
+    @Override
+    protected void onDestroy() {
+        handler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 
     private int dp(int valor) {

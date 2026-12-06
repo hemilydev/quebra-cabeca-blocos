@@ -70,4 +70,19 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <TextView
+        android:id="@+id/txtMensagem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:shadowColor="@color/black"
+        android:shadowRadius="8"
+        android:textColor="@color/white"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/layoutTabuleiro"
+        app:layout_constraintBottom_toBottomOf="@id/layoutTabuleiro"
+        app:layout_constraintStart_toStartOf="@id/layoutTabuleiro"
+        app:layout_constraintEnd_toEndOf="@id/layoutTabuleiro" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
