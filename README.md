@@ -14,10 +14,11 @@ Projeto desenvolvido como **Trabalho Final** da disciplina **Desenvolvimento de 
 - [Modos de jogo](#modos-de-jogo)
 - [Telas do aplicativo](#telas-do-aplicativo)
 - [Funcionalidades](#funcionalidades)
-- [Recorde local](#recorde-local)
+- [Recorde e configurações locais](#recorde-e-configurações-locais)
 - [Integração com o WebService](#integração-com-o-webservice)
 - [Funcionamento offline e tratamento de erros](#funcionamento-offline-e-tratamento-de-erros)
 - [Estrutura do projeto](#estrutura-do-projeto)
+- [Créditos dos sons](#créditos-dos-sons)
 - [Tecnologias](#tecnologias)
 - [Como executar](#como-executar)
 - [Como verificar a integração no Logcat](#como-verificar-a-integração-no-logcat)
@@ -36,14 +37,14 @@ Projeto desenvolvido como **Trabalho Final** da disciplina **Desenvolvimento de 
 
 ## Como jogar
 
-1. Ao abrir o jogo pela primeira vez, informe um **apelido**. Ele fica salvo no aparelho e é usado para identificar suas partidas no histórico.
-2. Na tela inicial, toque em **Novo Jogo**.
+1. Ao abrir o jogo pela primeira vez, informe um **apelido**. Ele fica salvo no aparelho e identifica suas partidas no histórico. Depois, ele pode ser trocado na tela de **Configurações** (ícone de engrenagem).
+2. Na tela inicial, toque em **Clássico**.
 3. Abaixo do tabuleiro aparecem **3 peças** de formatos diferentes.
-4. **Toque em uma peça** para selecioná-la e depois **toque na casa do tabuleiro** onde quer encaixá-la. A casa tocada corresponde ao canto superior esquerdo da peça.
-5. Se a peça não couber naquela posição, o jogo avisa e nada é colocado.
+4. **Segure uma peça e arraste** até o tabuleiro. Enquanto ela é arrastada, fica do tamanho das casas e uma **prévia** em amarelo-claro mostra exatamente onde ela vai ficar.
+5. **Solte** para encaixar. Se a peça não couber naquele lugar, a prévia não aparece e a peça volta para baixo.
 6. Quando uma **linha ou coluna** fica completamente preenchida, ela é removida e você ganha pontos.
 7. Depois que as 3 peças forem usadas, chegam **3 peças novas**.
-8. No modo Clássico, a partida **termina quando nenhuma das peças restantes cabe** em lugar nenhum do tabuleiro. No modo Aventura, o nível também pode terminar com **vitória**, quando a meta é atingida (veja [Modos de jogo](#modos-de-jogo)).
+8. No modo Clássico, a partida **termina quando nenhuma das peças restantes cabe** em lugar nenhum do tabuleiro.
 9. Ao final, uma janela mostra o resultado e permite **jogar novamente** ou **voltar ao início**.
 
 A qualquer momento é possível **desistir** da partida. O jogo pede confirmação antes de encerrar.
@@ -63,13 +64,14 @@ A qualquer momento é possível **desistir** da partida. O jogo pede confirmaç�
 - 2 linhas na mesma jogada: (10 + 10) × 2 = 40 pontos
 - 3 linhas na mesma jogada: (10 + 10 + 10) × 3 = 90 pontos
 
-Os combos também mostram uma mensagem na tela:
+Os combos também mostram uma mensagem animada sobre o tabuleiro:
 
 | Linhas removidas de uma vez | Mensagem |
 |---|---|
 | 2 | Ótimo! |
 | 3 | Excelente! |
-| 4 ou mais | Incrível! |
+| 4 | Incrível! |
+| 5 ou mais | Espetacular! |
 
 A pontuação é atualizada **em tempo real** no topo da tela durante toda a partida.
 
@@ -84,7 +86,7 @@ A partida **termina somente quando nenhuma das peças disponíveis cabe no tabul
 
 **O recorde e o histórico do WebService consideram apenas o modo Clássico**, para que todas as pontuações sejam comparadas nas mesmas condições.
 
-### Aventura
+### Aventura (em desenvolvimento)
 Modo dividido em níveis, cada um com uma **meta** mostrada no topo da tela. Existem dois tipos de nível:
 
 | Tipo de nível | Meta | Como avança |
@@ -117,47 +119,49 @@ O nível alcançado fica salvo no aparelho, então o jogador continua de onde pa
 
 | Tela | O que mostra |
 |---|---|
-| **Inicial** | Nome do jogo, recorde atual, apelido do jogador e os botões Clássico, Aventura e Histórico |
+| **Inicial** | Nome do jogo, apelido do jogador, recorde atual, os botões Clássico, Aventura e Histórico e a engrenagem das Configurações |
 | **Jogo** | Pontuação atual, recorde, tabuleiro 8×8, as 3 peças disponíveis e o botão Desistir |
-| **Fim de partida (Clássico)** | Janela (AlertDialog) com a pontuação final, aviso de novo recorde e as opções Jogar novamente e Voltar ao início |
-| **Fim de nível (Aventura)** | Janela de vitória (Próximo nível / Início) ou de derrota (Tentar de novo / Início) |
+| **Fim de partida (Clássico)** | Janela (AlertDialog) com a pontuação final, aviso de novo recorde e as opções Jogar novamente e Início |
 | **Histórico** | Lista (RecyclerView) com as partidas da equipe, alternando entre Últimas 10 e Top 10 |
+| **Configurações** | Troca do apelido e interruptores para ligar e desligar os sons e a vibração |
 
 ---
 
 ## Funcionalidades
 
 ### Obrigatórias
-- [ ] Tela inicial com identidade visual, recorde e botões de Novo Jogo e Histórico
-- [ ] Pontuação em tempo real
-- [ ] Feedback visual das jogadas (peça selecionada, encaixe inválido, linhas removidas, combos)
-- [ ] Fim de partida claro, quando nenhuma peça cabe mais
-- [ ] AlertDialog de fim de jogo com pontuação, "Jogar novamente" e "Voltar ao início"
-- [ ] Confirmação ao desistir da partida
-- [ ] Recorde salvo, exibido e atualizado com SharedPreferences
-- [ ] Envio da partida ao WebService (POST) ao final do jogo
-- [ ] Consulta das partidas no WebService (GET)
-- [ ] Tela de Histórico com RecyclerView: últimas 10 partidas e top 10 pontuações
-- [ ] Data, pontuação e jogador em cada item do histórico
-- [ ] Destaque visual para os 3 primeiros colocados (ouro, prata e bronze)
-- [ ] Mensagens para histórico vazio e para falha de conexão
-- [ ] Jogo funcionando sem internet, mantendo o recorde local
+- [x] Tela inicial com identidade visual, recorde e botões de Novo Jogo e Histórico
+- [x] Pontuação em tempo real
+- [x] Feedback visual das jogadas (peça acompanhando o dedo, prévia do encaixe, linhas removidas, combos)
+- [x] Fim de partida claro, quando nenhuma peça cabe mais
+- [x] AlertDialog de fim de jogo com pontuação, "Jogar novamente" e "Início"
+- [x] Confirmação ao desistir da partida
+- [x] Recorde salvo, exibido e atualizado com SharedPreferences
+- [x] Envio da partida ao WebService (POST) ao final do jogo
+- [x] Consulta das partidas no WebService (GET)
+- [x] Tela de Histórico com RecyclerView: últimas 10 partidas e top 10 pontuações
+- [x] Data, pontuação e jogador em cada item do histórico
+- [x] Destaque visual para os 3 primeiros colocados (ouro, prata e bronze)
+- [x] Mensagens para histórico vazio e para falha de conexão
+- [x] Jogo funcionando sem internet, mantendo o recorde local
 
 ### Extras
+- [x] Peças arrastadas com o dedo, com prévia de onde vão encaixar
+- [x] Mensagens animadas de combo ("Ótimo!", "Excelente!", "Incrível!", "Espetacular!")
+- [x] Sons de encaixe, linha removida, combo, fim de jogo e novo recorde
+- [x] Vibração ao remover linhas e no fim da partida
+- [x] Tela de Configurações (apelido, sons e vibração)
 - [ ] Modo Aventura com níveis de meta de pontos e meta de joias
 - [ ] Barra de progresso da meta nos níveis de pontos
 - [ ] Mensagens de progresso ("25% concluído", "50% concluído", "Muito bem!")
-- [ ] Mensagens variadas de incentivo nas boas jogadas ("Perfeito!", "Espetacular!", "Maravilhoso!")
 - [ ] Animação de limpeza: as casas da linha removida mostram um 👍 antes de sumir
 - [ ] Pontos ganhos aparecendo sobre o tabuleiro
 - [ ] Mensagem especial ao completar todos os níveis da Aventura
-- [ ] Sons de encaixe, remoção de linhas e fim de jogo
-- [ ] Animações ao remover linhas e ao exibir combos
 - [ ] Anúncios de teste com AdMob (banner e intersticial)
 
 ---
 
-## Recorde local
+## Recorde e configurações locais
 
 O recorde é guardado no próprio aparelho com **SharedPreferences**, então continua salvo mesmo depois de fechar o app ou sem internet.
 
@@ -165,7 +169,7 @@ O recorde é guardado no próprio aparelho com **SharedPreferences**, então con
 - Ao final de cada partida, a pontuação é comparada com o recorde.
 - Se for maior, o recorde é atualizado e a janela de fim de jogo avisa que houve um **novo recorde**.
 
-O apelido do jogador e o progresso do modo Aventura também ficam salvos em SharedPreferences.
+Também ficam salvos em SharedPreferences o **apelido** e as opções de **sons** e **vibração**. Todos os nomes usados estão reunidos na classe `Preferencias`, para que todas as telas leiam e gravem os mesmos dados.
 
 ---
 
@@ -181,11 +185,11 @@ O jogo usa o WebService disponibilizado pelo professor para registrar as partida
 
 O campo `grupo` separa as partidas deste jogo das partidas dos outros projetos da turma, já que o banco é compartilhado.
 
-Toda a comunicação fica concentrada em uma única classe de rede. As requisições rodam em segundo plano (ExecutorService) e o resultado volta para a tela principal (Handler), para não travar o jogo.
+Toda a comunicação fica concentrada na classe `ApiClient`. As requisições rodam em segundo plano (ExecutorService) e o resultado volta para a tela principal (Handler), para não travar o jogo.
 
 ### Envio da partida (POST)
 
-Disparado automaticamente ao final de cada partida.
+Disparado automaticamente ao final de cada partida, inclusive quando o jogador desiste.
 
 **Requisição**
 ```
@@ -242,7 +246,7 @@ GET https://ferdinandizdoom.com/trabalho_final/api/jogadas.php?grupo=GHS-blocks&
 | **Últimas 10** | O servidor já devolve as partidas da mais recente para a mais antiga, então o app usa o filtro `limite=10` |
 | **Top 10** | O servidor não ordena por pontuação, então o app busca as partidas do grupo, ordena da maior para a menor pontuação e exibe as 10 primeiras |
 
-O JSON recebido é lido com `JSONObject` e `JSONArray`, convertido em uma lista de partidas e exibido na RecyclerView.
+O JSON recebido é lido com `JSONObject` e `JSONArray`, convertido em uma lista de objetos `Jogada` e exibido na RecyclerView.
 
 ---
 
@@ -252,7 +256,7 @@ O JSON recebido é lido com `JSONObject` e `JSONArray`, convertido em uma lista 
 |---|---|
 | Sem internet durante a partida | O jogo funciona normalmente |
 | Sem internet ao terminar a partida | O recorde local é salvo e o app avisa que não foi possível enviar a partida |
-| Sem internet ao abrir o Histórico | Mensagem de falha de conexão no lugar da lista |
+| Sem internet ao abrir o Histórico | Mensagem de falha de conexão com o botão "Tentar novamente" |
 | Nenhuma partida cadastrada | Mensagem informando que ainda não há partidas |
 | Servidor demorando para responder | Indicador de carregamento enquanto aguarda, com tempo limite de 8 segundos |
 
@@ -263,18 +267,25 @@ O JSON recebido é lido com `JSONObject` e `JSONArray`, convertido em uma lista 
 ```
 app/src/main/
 ├── java/br/com/blocos/quebracabeca/
-│   ├── MainActivity.java        → tela inicial
-│   ├── JogoActivity.java        → partida (modos Clássico e Aventura)
-│   ├── HistoricoActivity.java   → histórico de partidas
-│   ├── UiInsets.java            → ajuste das margens da tela
-│   ├── model/                   → classes de dados (partida, peça)
-│   ├── adapter/                 → adapter da RecyclerView do histórico
-│   └── rede/                    → comunicação com o WebService
+│   ├── MainActivity.java           → tela inicial
+│   ├── JogoActivity.java           → partida
+│   ├── HistoricoActivity.java      → histórico de partidas
+│   ├── ConfiguracoesActivity.java  → apelido, sons e vibração
+│   ├── Preferencias.java           → nomes usados no SharedPreferences
+│   ├── UiInsets.java               → ajuste das margens da tela
+│   ├── model/
+│   │   ├── Peca.java               → formatos das peças e sorteio
+│   │   └── Jogada.java             → partida vinda do WebService
+│   ├── adapter/
+│   │   └── JogadaAdapter.java      → adapter da RecyclerView do histórico
+│   └── rede/
+│       └── ApiClient.java          → GET e POST no WebService
 └── res/
-    ├── layout/                  → telas e item da lista
-    ├── drawable/                → joias, peças e fundos
-    ├── values/                  → textos (strings.xml) e cores (colors.xml)
-    └── raw/                     → sons
+    ├── anim/      → animações das mensagens de combo
+    ├── drawable/  → fundos, cartões e ícone de configurações
+    ├── layout/    → telas e item da lista
+    ├── raw/       → sons do jogo
+    └── values/    → textos (strings.xml) e cores (colors.xml)
 ```
 
 ---
@@ -292,18 +303,23 @@ Efeitos sonoros do [Pixabay](https://pixabay.com/sound-effects/), de uso livre:
 | Novo recorde | Nicholas Panek |
 
 ---
+
 ## Tecnologias
 
 | Recurso | Uso no projeto |
 |---|---|
 | Java + layouts XML (Views) | Linguagem e interface |
 | View Binding | Acesso aos componentes das telas |
+| OnTouchListener + MotionEvent | Arrastar as peças até o tabuleiro |
 | RecyclerView | Lista do histórico |
-| AlertDialog | Fim de partida e confirmação de desistência |
-| SharedPreferences | Recorde, apelido e progresso da Aventura |
+| AlertDialog | Apelido, fim de partida e confirmação de desistência |
+| SharedPreferences | Recorde, apelido, sons e vibração |
 | HttpURLConnection | Requisições GET e POST |
 | ExecutorService + Handler | Rede em segundo plano sem travar a tela |
 | JSONObject / JSONArray | Montagem e leitura dos dados do WebService |
+| Animation (res/anim) | Mensagens de combo aparecendo e sumindo |
+| SoundPool e MediaPlayer | Efeitos curtos (encaixe, linha, combo) e sons longos (fim, recorde) |
+| Vibrator | Vibração ao remover linhas e no fim da partida |
 
 - minSdk 28 (Android 9) · targetSdk 36
 - Android Studio com Gradle (Kotlin DSL)
@@ -323,10 +339,12 @@ Para o envio das partidas e o histórico funcionarem, o aparelho precisa estar c
 
 ## Como verificar a integração no Logcat
 
-Todas as chamadas ao WebService são registradas no **Logcat** do Android Studio.
+As chamadas ao WebService e os eventos da partida são registrados no **Logcat** do Android Studio.
 
 1. Execute o app pelo Android Studio.
 2. Abra a aba **Logcat**.
-3. Filtre pela tag **`WebService`**.
+3. Filtre pela tag desejada:
+    - **`WebService`**: endereço chamado, JSON enviado no POST e resposta do servidor;
+    - **`JogoActivity`**: fim de partida, pontuação, duração e indicação de novo recorde.
 
-Aparecem o endereço chamado, o JSON enviado no POST e o JSON recebido no GET, o que permite acompanhar a comunicação com o servidor durante a demonstração.
+Isso permite acompanhar a comunicação com o servidor durante a demonstração.
