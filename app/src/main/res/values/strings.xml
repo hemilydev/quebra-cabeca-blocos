@@ -17,8 +17,6 @@
     <string name="pontos">Pontos: %1$d</string>
     <string name="recorde">Recorde: %1$d</string>
     <string name="desistir">Desistir</string>
-    <string name="escolha_peca">Escolha uma peça primeiro</string>
-    <string name="nao_cabe">A peça não cabe aqui</string>
     <string name="combo_otimo">Ótimo!</string>
     <string name="combo_excelente">Excelente!</string>
     <string name="combo_incrivel">Incrível!</string>
