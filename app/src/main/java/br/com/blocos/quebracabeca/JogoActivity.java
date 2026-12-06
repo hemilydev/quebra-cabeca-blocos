@@ -3,9 +3,14 @@ package br.com.blocos.quebracabeca;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+import android.media.SoundPool;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -25,8 +30,6 @@ import org.json.JSONObject;
 import br.com.blocos.quebracabeca.databinding.ActivityJogoBinding;
 import br.com.blocos.quebracabeca.model.Peca;
 import br.com.blocos.quebracabeca.rede.ApiClient;
-
-
 
 public class JogoActivity extends AppCompatActivity {
     private static final String TAG = "JogoActivity";
@@ -50,6 +53,14 @@ public class JogoActivity extends AppCompatActivity {
     private long inicioPartida;
     private boolean partidaEncerrada = false;
 
+    // Sons e vibração
+    private SoundPool efeitos;                     // sons curtos
+    private int somEncaixe, somLinha, somCombo;
+    private MediaPlayer somFim, somRecorde;        // sons longos
+    private Vibrator vibrador;
+    private boolean sonsLigados;
+    private boolean vibracaoLigada;
+
     // Posição do dedo e do centro da peça quando o arraste começou
     private float toqueInicialX;
     private float toqueInicialY;
@@ -68,6 +79,8 @@ public class JogoActivity extends AppCompatActivity {
         binding.layoutPecas.setClipChildren(false);
 
         carregarRecorde();
+        carregarConfiguracoes();
+        criarSons();
         montarTabuleiro();
         gerarPecas();
         atualizarPlacar();
@@ -87,6 +100,73 @@ public class JogoActivity extends AppCompatActivity {
     private void salvarRecorde() {
         SharedPreferences prefs = getSharedPreferences(Preferencias.ARQUIVO, MODE_PRIVATE);
         prefs.edit().putInt(Preferencias.CHAVE_RECORDE, recorde).apply();
+    }
+
+    // Lê as opções da tela de Configurações
+    private void carregarConfiguracoes() {
+        SharedPreferences prefs = getSharedPreferences(Preferencias.ARQUIVO, MODE_PRIVATE);
+        sonsLigados = prefs.getBoolean(Preferencias.CHAVE_SONS, true);
+        vibracaoLigada = prefs.getBoolean(Preferencias.CHAVE_VIBRACAO, true);
+        vibrador = getSystemService(Vibrator.class);
+    }
+
+    private void criarSons() {
+        // Efeitos curtos: SoundPool carrega na memória e toca na hora
+        AudioAttributes atributos = new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_GAME)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build();
+        efeitos = new SoundPool.Builder()
+                .setMaxStreams(4)
+                .setAudioAttributes(atributos)
+                .build();
+        somEncaixe = efeitos.load(this, R.raw.som_encaixe, 1);
+        somLinha = efeitos.load(this, R.raw.som_linha, 1);
+        somCombo = efeitos.load(this, R.raw.som_combo, 1);
+
+        // Sons longos: MediaPlayer, como na aula
+        somFim = MediaPlayer.create(this, R.raw.som_fim);
+        somRecorde = MediaPlayer.create(this, R.raw.som_recorde);
+    }
+
+    private void tocarEfeito(int som) {
+        if (!sonsLigados || efeitos == null) {
+            return;
+        }
+        efeitos.play(som, 1f, 1f, 1, 0, 1f);
+    }
+
+    private void tocar(MediaPlayer som) {
+        Log.d(TAG, "tocar: sonsLigados=" + sonsLigados + ", somExiste=" + (som != null));
+        if (!sonsLigados || som == null) {
+            return;
+        }
+        if (som.isPlaying()) {
+            som.pause();
+        }
+        som.seekTo(0);
+        som.start();
+    }
+
+    private void vibrar(long milissegundos) {
+        if (!vibracaoLigada || vibrador == null || !vibrador.hasVibrator()) {
+            return;
+        }
+        vibrador.vibrate(VibrationEffect.createOneShot(milissegundos,
+                VibrationEffect.DEFAULT_AMPLITUDE));
+    }
+
+    private void liberarSons() {
+        if (efeitos != null) {
+            efeitos.release();
+            efeitos = null;
+        }
+        if (somFim != null) {
+            somFim.release();
+        }
+        if (somRecorde != null) {
+            somRecorde.release();
+        }
     }
 
     private void montarTabuleiro() {
@@ -325,6 +405,10 @@ public class JogoActivity extends AppCompatActivity {
         if (removidas > 0) {
             pontos += PONTOS_POR_LINHA * removidas * removidas;
             mostrarMensagemCombo(removidas);
+            tocarEfeito(removidas >= 2 ? somCombo : somLinha);
+            vibrar(removidas >= 2 ? 150 : 60);
+        } else {
+            tocarEfeito(somEncaixe);
         }
 
         pecas[pecaSelecionada] = null;
@@ -470,6 +554,9 @@ public class JogoActivity extends AppCompatActivity {
     private void encerrarPartida() {
         int duracao = (int) ((System.currentTimeMillis() - inicioPartida) / 1000);
         boolean novoRecorde = pontos > recorde;
+        Log.d(TAG, "encerrarPartida chamado. novoRecorde=" + novoRecorde);
+        tocar(novoRecorde ? somRecorde : somFim);
+        vibrar(300);
 
         if (novoRecorde) {
             recorde = pontos;
@@ -555,6 +642,7 @@ public class JogoActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
+        liberarSons();
         super.onDestroy();
     }
 

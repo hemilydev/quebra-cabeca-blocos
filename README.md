@@ -279,6 +279,19 @@ app/src/main/
 
 ---
 
+## Créditos dos sons
+
+Efeitos sonoros do [Pixabay](https://pixabay.com/sound-effects/), de uso livre:
+
+| Som | Autor |
+|---|---|
+| Encaixe da peça | DRAGON-STUDIO |
+| Linha removida | Universfield |
+| Combo | Koi Roylers |
+| Fim de jogo | Mori_sound |
+| Novo recorde | Nicholas Panek |
+
+---
 ## Tecnologias
 
 | Recurso | Uso no projeto |
