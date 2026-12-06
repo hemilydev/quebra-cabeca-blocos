@@ -11,4 +11,8 @@
     <color name="bloco">#FFB300</color>
     <color name="peca_selecionada">#D7CCC8</color>
     <color name="previa">#FFE082</color>
+    <color name="ouro">#FFD54F</color>
+    <color name="prata">#CFD8DC</color>
+    <color name="bronze">#D7A86E</color>
+    <color name="borda">#D7CCC8</color>
 </resources>

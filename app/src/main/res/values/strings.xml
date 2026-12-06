@@ -34,4 +34,13 @@
     <string name="continuar_jogando">Continuar jogando</string>
     <string name="partida_enviada">Partida registrada no ranking!</string>
     <string name="partida_nao_enviada">Sem conexão: a partida não foi enviada, mas o recorde foi salvo.</string>
+    <!-- Histórico -->
+    <string name="item_pontos">%1$d pts</string>
+    <string name="item_detalhes">%1$s · %2$ds</string>
+    <string name="historico_titulo">Histórico de partidas</string>
+    <string name="ultimas_10">Últimas 10</string>
+    <string name="top_10">Top 10</string>
+    <string name="historico_vazio">Ainda não há partidas registradas. Jogue uma partida no modo Clássico!</string>
+    <string name="historico_erro">Não foi possível carregar o histórico. Verifique sua conexão.</string>
+    <string name="tentar_novamente">Tentar novamente</string>
 </resources>
