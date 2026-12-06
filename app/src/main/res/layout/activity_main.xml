@@ -6,25 +6,68 @@
     android:background="@color/fundo"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="32dp">
 
     <TextView
         android:id="@+id/txtTitulo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="@string/titulo_inicio"
         android:textColor="@color/ink"
-        android:textSize="26sp"
+        android:textSize="32sp"
         android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/txtSubtitulo"
+        android:id="@+id/txtApelido"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="@string/subtitulo_inicio"
-        android:textAlignment="center"
+        android:padding="8dp"
         android:textColor="@color/sub_ink"
-        android:textSize="16sp" />
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/txtRecorde"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@color/area_pecas"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="12dp"
+        android:textColor="@color/ink"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnClassico"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:backgroundTint="@color/tabuleiro"
+        android:padding="14dp"
+        android:text="@string/modo_classico"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/btnAventura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/casa_vazia"
+        android:padding="14dp"
+        android:text="@string/modo_aventura"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/btnHistorico"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/bloco"
+        android:padding="14dp"
+        android:text="@string/historico"
+        android:textColor="@color/ink"
+        android:textSize="18sp" />
 
 </LinearLayout>

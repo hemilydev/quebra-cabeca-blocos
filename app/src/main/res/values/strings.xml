@@ -1,7 +1,18 @@
 <resources>
     <string name="app_name">Quebra-Cabeça em Blocos</string>
     <string name="titulo_inicio">Quebra-Cabeça em Blocos</string>
-    <string name="subtitulo_inicio">Projeto criado. As telas do jogo entram aqui.</string>
+    <!-- Tela inicial -->
+    <string name="ola_apelido">Olá, %1$s!</string>
+    <string name="recorde_inicio">🏆 Recorde: %1$d</string>
+    <string name="modo_classico">Clássico</string>
+    <string name="modo_aventura">Aventura</string>
+    <string name="historico">Histórico</string>
+    <string name="em_breve">Em breve!</string>
+    <string name="apelido_titulo">Como quer ser chamado?</string>
+    <string name="apelido_mensagem">Esse apelido aparece no histórico de partidas.</string>
+    <string name="apelido_dica">Seu apelido</string>
+    <string name="apelido_vazio">Digite um apelido</string>
+    <string name="salvar">Salvar</string>
     <!-- Tela do jogo -->
     <string name="pontos">Pontos: %1$d</string>
     <string name="recorde">Recorde: %1$d</string>
