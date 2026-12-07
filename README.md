@@ -340,7 +340,6 @@ Para o envio das partidas e o histórico funcionarem, o aparelho precisa estar c
 ## Como verificar a integração no Logcat
 
 As chamadas ao WebService e os eventos da partida são registrados no **Logcat** do Android Studio.
-
 1. Execute o app pelo Android Studio.
 2. Abra a aba **Logcat**.
 3. Filtre pela tag desejada:
