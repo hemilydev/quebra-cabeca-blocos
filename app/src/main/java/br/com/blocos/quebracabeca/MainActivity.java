@@ -12,6 +12,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import br.com.blocos.quebracabeca.databinding.ActivityMainBinding;
+import com.google.android.gms.ads.MobileAds;
 
 public class MainActivity extends AppCompatActivity {
     private static final int TAMANHO_MAXIMO_APELIDO = 15;
@@ -24,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        MobileAds.initialize(this, status -> { });
         UiInsets.aplicar(binding.getRoot());
 
         prefs = getSharedPreferences(Preferencias.ARQUIVO, MODE_PRIVATE);

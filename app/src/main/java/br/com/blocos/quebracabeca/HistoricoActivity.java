@@ -22,6 +22,7 @@ import br.com.blocos.quebracabeca.adapter.JogadaAdapter;
 import br.com.blocos.quebracabeca.databinding.ActivityHistoricoBinding;
 import br.com.blocos.quebracabeca.model.Jogada;
 import br.com.blocos.quebracabeca.rede.ApiClient;
+import com.google.android.gms.ads.AdRequest;
 
 public class HistoricoActivity extends AppCompatActivity {
     private static final int QUANTIDADE = 10;
@@ -37,6 +38,7 @@ public class HistoricoActivity extends AppCompatActivity {
         binding = ActivityHistoricoBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         UiInsets.aplicar(binding.getRoot());
+        binding.adBanner.loadAd(new AdRequest.Builder().build());
 
         configurarLista();
         configurarAcoes();

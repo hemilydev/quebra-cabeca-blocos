@@ -38,6 +38,7 @@ android {
 
 dependencies {
     implementation(libs.activity.ktx)
+    implementation("com.google.android.gms:play-services-ads:24.8.0")
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)

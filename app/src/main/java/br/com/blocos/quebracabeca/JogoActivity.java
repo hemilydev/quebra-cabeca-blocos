@@ -34,7 +34,16 @@ import br.com.blocos.quebracabeca.databinding.ActivityJogoBinding;
 import br.com.blocos.quebracabeca.model.Peca;
 import br.com.blocos.quebracabeca.rede.ApiClient;
 
+import androidx.annotation.NonNull;
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.FullScreenContentCallback;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+
 public class JogoActivity extends AppCompatActivity {
+    private static final String ID_ANUNCIO_TELA_CHEIA = "ca-app-pub-3940256099942544/1033173712";
     private static final String TAG = "JogoActivity";
     private static final int TAMANHO = 8;
     private static final int VAZIO = 0;
@@ -42,7 +51,6 @@ public class JogoActivity extends AppCompatActivity {
     private static final int TAMANHO_BLOCO_PECA = 18; // em dp, tamanho do quadradinho na faixa de baixo
     private static final int MARGEM_BLOCO_PECA = 1;   // em dp
     private static final int PONTOS_POR_LINHA = 10;
-
     private ActivityJogoBinding binding;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final int[][] tabuleiro = new int[TAMANHO][TAMANHO];
@@ -55,6 +63,7 @@ public class JogoActivity extends AppCompatActivity {
     private int recorde = 0;
     private long inicioPartida;
     private boolean partidaEncerrada = false;
+    private InterstitialAd anuncioTelaCheia;
 
     // Sons e vibração
     private SoundPool efeitos;                     // sons curtos
@@ -88,6 +97,7 @@ public class JogoActivity extends AppCompatActivity {
         gerarPecas();
         atualizarPlacar();
         configurarAcoes();
+        carregarAnuncio();
         inicioPartida = System.currentTimeMillis();
     }
 
@@ -663,9 +673,42 @@ public class JogoActivity extends AppCompatActivity {
     }
 
     // Abre uma partida nova e fecha a atual, como no jogo da memória da Aula 13
+    private void carregarAnuncio() {
+        InterstitialAd.load(this, ID_ANUNCIO_TELA_CHEIA, new AdRequest.Builder().build(),
+                new InterstitialAdLoadCallback() {
+                    @Override
+                    public void onAdLoaded(@NonNull InterstitialAd anuncio) {
+                        anuncioTelaCheia = anuncio;
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(@NonNull LoadAdError erro) {
+                        anuncioTelaCheia = null;
+                    }
+                });
+    }
+
     private void jogarNovamente() {
-        Intent i = new Intent(this, JogoActivity.class);
-        startActivity(i);
+        if (anuncioTelaCheia == null) {
+            reiniciarPartida();
+            return;
+        }
+        anuncioTelaCheia.setFullScreenContentCallback(new FullScreenContentCallback() {
+            @Override
+            public void onAdDismissedFullScreenContent() {
+                reiniciarPartida();
+            }
+
+            @Override
+            public void onAdFailedToShowFullScreenContent(@NonNull AdError erro) {
+                reiniciarPartida();
+            }
+        });
+        anuncioTelaCheia.show(this);
+    }
+
+    private void reiniciarPartida() {
+        startActivity(new Intent(this, JogoActivity.class));
         finish();
     }
 
