@@ -7,6 +7,8 @@ import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.media.SoundPool;
 import android.os.Bundle;
+import android.os.Build;
+import android.os.VibrationAttributes;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.VibrationEffect;
@@ -170,8 +172,17 @@ public class JogoActivity extends AppCompatActivity {
         if (!vibracaoLigada || vibrador == null || !vibrador.hasVibrator()) {
             return;
         }
-        vibrador.vibrate(VibrationEffect.createOneShot(milissegundos,
-                VibrationEffect.DEFAULT_AMPLITUDE));
+        VibrationEffect efeito = VibrationEffect.createOneShot(milissegundos, 255);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Android 13 ou mais novo: avisa que é vibração de mídia (jogo)
+            vibrador.vibrate(efeito,
+                    VibrationAttributes.createForUsage(VibrationAttributes.USAGE_MEDIA));
+        } else {
+            // Android 9 a 12: avisa que é vibração de jogo
+            vibrador.vibrate(efeito, new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME)
+                    .build());
+        }
     }
 
     private void liberarSons() {
@@ -424,9 +435,10 @@ public class JogoActivity extends AppCompatActivity {
             pontos += PONTOS_POR_LINHA * removidas * removidas;
             mostrarMensagemCombo(removidas);
             tocarEfeito(removidas >= 2 ? somCombo : somLinha);
-            vibrar(removidas >= 2 ? 150 : 60);
+            vibrar(removidas >= 2 ? 250 : 120);
         } else {
             tocarEfeito(somEncaixe);
+            vibrar(40);
         }
 
         pecas[pecaSelecionada] = null;
@@ -576,7 +588,7 @@ public class JogoActivity extends AppCompatActivity {
         Log.d(TAG, "encerrarPartida chamado. novoRecorde=" + novoRecorde + ", desistiu=" + desistiu);
         if (!desistiu) {
             tocar(novoRecorde ? somRecorde : somFim);
-            vibrar(300);
+            vibrar(500);
         }
 
         if (novoRecorde) {

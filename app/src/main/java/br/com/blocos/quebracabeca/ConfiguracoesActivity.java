@@ -31,6 +31,7 @@ public class ConfiguracoesActivity extends AppCompatActivity {
     }
 
     private void configurarAcoes() {
+        binding.btnVoltar.setOnClickListener(v -> finish());
         binding.btnSalvarApelido.setOnClickListener(v -> salvarApelido());
 
         // Os interruptores salvam na hora em que são tocados

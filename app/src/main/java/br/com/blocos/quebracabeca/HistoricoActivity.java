@@ -55,6 +55,7 @@ public class HistoricoActivity extends AppCompatActivity {
     }
 
     private void configurarAcoes() {
+        binding.btnVoltar.setOnClickListener(v -> finish());
         binding.btnUltimas.setOnClickListener(v -> {
             mostrandoTop = false;
             carregar();
