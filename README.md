@@ -157,7 +157,7 @@ O nível alcançado fica salvo no aparelho, então o jogador continua de onde pa
 - [ ] Animação de limpeza: as casas da linha removida mostram um 👍 antes de sumir
 - [ ] Pontos ganhos aparecendo sobre o tabuleiro
 - [ ] Mensagem especial ao completar todos os níveis da Aventura
-- [ ] Anúncios de teste com AdMob (banner e intersticial)
+- [x] Anúncios de teste (AdMob): banner no Histórico e anúncio em tela cheia ao jogar novamente
 
 ---
 
