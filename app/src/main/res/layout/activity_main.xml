@@ -34,11 +34,25 @@
             android:textSize="32sp"
             android:textStyle="bold" />
 
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgFoto"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_foto"
+            android:contentDescription="@string/perfil_foto"
+            android:padding="2dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_perfil"
+            app:shapeAppearanceOverlay="@style/FotoRedonda"
+            app:strokeColor="@color/bloco"
+            app:strokeWidth="3dp" />
+
         <TextView
             android:id="@+id/txtApelido"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="4dp"
             android:padding="8dp"
             android:textColor="@color/sub_ink"
             android:textSize="18sp" />

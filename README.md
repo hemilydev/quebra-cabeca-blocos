@@ -31,13 +31,13 @@ Projeto desenvolvido como **Trabalho Final** da disciplina **Desenvolvimento de 
 |---|---|
 | **Hemily Barbuda de Jesus Ramos** | Lógica do jogo: tabuleiro, peças, encaixe, limpeza de linhas e colunas, pontuação e fim de partida |
 | **Gabriel Brito Falcão** | Integração com o WebService (envio e consulta de partidas) e tela de Histórico com RecyclerView |
-| **Sophia Eduarda Lima** | Tela inicial, apelido do jogador, recorde local, identidade visual, sons e documentação |
+| **Sophia Eduarda Lima** | Tela inicial, tela de perfil (apelido + foto com a câmera), recorde local, identidade visual, sons e documentação |
 
 ---
 
 ## Como jogar
 
-1. Ao abrir o jogo pela primeira vez, informe um **apelido**. Ele fica salvo no aparelho e identifica suas partidas no histórico. Depois, ele pode ser trocado na tela de **Configurações** (ícone de engrenagem).
+1. Ao abrir o jogo pela primeira vez, aparece a tela **Crie seu perfil**: informe um **apelido** e, se quiser, **tire uma foto** com a câmera. O apelido identifica suas partidas no histórico e a foto aparece na tela inicial. Os dois ficam salvos no aparelho e podem ser trocados em **Configurações → Editar perfil** ou tocando na foto da tela inicial.
 2. Na tela inicial, toque em **Clássico**.
 3. Abaixo do tabuleiro aparecem **3 peças** de formatos diferentes.
 4. **Segure uma peça e arraste** até o tabuleiro. Enquanto ela é arrastada, fica do tamanho das casas e uma **prévia** em amarelo-claro mostra exatamente onde ela vai ficar.
@@ -119,11 +119,12 @@ O nível alcançado fica salvo no aparelho, então o jogador continua de onde pa
 
 | Tela | O que mostra |
 |---|---|
-| **Inicial** | Nome do jogo, apelido do jogador, recorde atual, os botões Clássico, Aventura e Histórico e a engrenagem das Configurações |
+| **Perfil** | Aparece na primeira abertura: foto redonda tirada com a câmera, campo do apelido e botão Começar a jogar. Também serve para editar o perfil depois |
+| **Inicial** | Nome do jogo, foto e apelido do jogador, recorde atual, os botões Clássico, Aventura e Histórico e a engrenagem das Configurações |
 | **Jogo** | Pontuação atual, recorde, tabuleiro 8×8, as 3 peças disponíveis e o botão Desistir |
 | **Fim de partida (Clássico)** | Janela (AlertDialog) com a pontuação final, aviso de novo recorde e as opções Jogar novamente e Início |
 | **Histórico** | Lista (RecyclerView) com as partidas da equipe, alternando entre Últimas 10 e Top 10 |
-| **Configurações** | Troca do apelido e interruptores para ligar e desligar os sons e a vibração |
+| **Configurações** | Cartão do perfil (foto, apelido e botão Editar perfil) e interruptores para ligar e desligar os sons e a vibração |
 
 ---
 
@@ -150,7 +151,8 @@ O nível alcançado fica salvo no aparelho, então o jogador continua de onde pa
 - [x] Mensagens animadas de combo ("Ótimo!", "Excelente!", "Incrível!", "Espetacular!")
 - [x] Sons de encaixe, linha removida, combo, fim de jogo e novo recorde
 - [x] Vibração ao remover linhas e no fim da partida
-- [x] Tela de Configurações (apelido, sons e vibração)
+- [x] Tela de Configurações (perfil, sons e vibração)
+- [x] Tela de perfil com apelido e foto tirada pela câmera (FileProvider), exibida na tela inicial
 - [ ] Modo Aventura com níveis de meta de pontos e meta de joias
 - [ ] Barra de progresso da meta nos níveis de pontos
 - [ ] Mensagens de progresso ("25% concluído", "50% concluído", "Muito bem!")
@@ -169,7 +171,7 @@ O recorde é guardado no próprio aparelho com **SharedPreferences**, então con
 - Ao final de cada partida, a pontuação é comparada com o recorde.
 - Se for maior, o recorde é atualizado e a janela de fim de jogo avisa que houve um **novo recorde**.
 
-Também ficam salvos em SharedPreferences o **apelido** e as opções de **sons** e **vibração**. Todos os nomes usados estão reunidos na classe `Preferencias`, para que todas as telas leiam e gravem os mesmos dados.
+Também ficam salvos em SharedPreferences o **apelido** e as opções de **sons** e **vibração**. A **foto do perfil** fica na pasta interna do app (`files/fotos/perfil.jpg`). Todos os nomes usados estão reunidos na classe `Preferencias`, para que todas as telas leiam e gravem os mesmos dados.
 
 ---
 
@@ -270,7 +272,9 @@ app/src/main/
 │   ├── MainActivity.java           → tela inicial
 │   ├── JogoActivity.java           → partida
 │   ├── HistoricoActivity.java      → histórico de partidas
-│   ├── ConfiguracoesActivity.java  → apelido, sons e vibração
+│   ├── ConfiguracoesActivity.java  → perfil, sons e vibração
+│   ├── PerfilActivity.java         → apelido e foto do jogador
+│   ├── FotoPerfil.java             → salva e mostra a foto do perfil
 │   ├── Preferencias.java           → nomes usados no SharedPreferences
 │   ├── UiInsets.java               → ajuste das margens da tela
 │   ├── model/
@@ -312,7 +316,7 @@ Efeitos sonoros do [Pixabay](https://pixabay.com/sound-effects/), de uso livre:
 | View Binding | Acesso aos componentes das telas |
 | OnTouchListener + MotionEvent | Arrastar as peças até o tabuleiro |
 | RecyclerView | Lista do histórico |
-| AlertDialog | Apelido, fim de partida e confirmação de desistência |
+| AlertDialog | Fim de partida e confirmação de desistência |
 | SharedPreferences | Recorde, apelido, sons e vibração |
 | HttpURLConnection | Requisições GET e POST |
 | ExecutorService + Handler | Rede em segundo plano sem travar a tela |
@@ -320,6 +324,8 @@ Efeitos sonoros do [Pixabay](https://pixabay.com/sound-effects/), de uso livre:
 | Animation (res/anim) | Mensagens de combo aparecendo e sumindo |
 | SoundPool e MediaPlayer | Efeitos curtos (encaixe, linha, combo) e sons longos (fim, recorde) |
 | Vibrator | Vibração ao remover linhas e no fim da partida |
+| Câmera (ActivityResultContracts.TakePicture) + FileProvider | Foto do perfil do jogador |
+| ShapeableImageView | Foto do perfil em formato redondo |
 
 - minSdk 28 (Android 9) · targetSdk 36
 - Android Studio com Gradle (Kotlin DSL)

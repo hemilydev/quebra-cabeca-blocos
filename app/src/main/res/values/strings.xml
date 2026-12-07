@@ -8,7 +8,6 @@
     <string name="modo_aventura">Aventura</string>
     <string name="historico">Histórico</string>
     <string name="em_breve">Em breve!</string>
-    <string name="apelido_titulo">Como quer ser chamado?</string>
     <string name="apelido_mensagem">Esse apelido aparece no histórico de partidas.</string>
     <string name="apelido_dica">Seu apelido</string>
     <string name="apelido_vazio">Digite um apelido</string>
@@ -48,5 +47,16 @@
     <string name="apelido">Apelido</string>
     <string name="sons">Sons</string>
     <string name="vibracao">Vibração</string>
-    <string name="configuracoes_salvas">Apelido salvo!</string>
+    <string name="editar_perfil">Editar perfil</string>
+    <!-- Perfil -->
+    <string name="perfil_titulo_novo">Crie seu perfil</string>
+    <string name="perfil_subtitulo_novo">Escolha um apelido e tire uma foto. O apelido aparece no histórico de partidas.</string>
+    <string name="perfil_titulo_editar">Seu perfil</string>
+    <string name="perfil_foto">Foto do perfil</string>
+    <string name="perfil_tirar_foto">📷 Tirar foto</string>
+    <string name="perfil_trocar_foto">📷 Trocar foto</string>
+    <string name="perfil_comecar">Começar a jogar</string>
+    <string name="perfil_salvo">Perfil salvo!</string>
+    <string name="perfil_bem_vindo">Bem-vindo(a), %1$s!</string>
+    <string name="perfil_sem_camera">Nenhum app de câmera encontrado neste aparelho.</string>
 </resources>

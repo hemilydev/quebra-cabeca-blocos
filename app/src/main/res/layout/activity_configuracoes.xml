@@ -40,37 +40,53 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:background="@drawable/bg_cartao"
-        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:padding="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/apelido"
-            android:textColor="@color/ink"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgFoto"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_foto"
+            android:contentDescription="@string/perfil_foto"
+            android:padding="2dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_perfil"
+            app:shapeAppearanceOverlay="@style/FotoRedonda"
+            app:strokeColor="@color/bloco"
+            app:strokeWidth="2dp" />
 
-        <EditText
-            android:id="@+id/edtApelido"
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:autofillHints="username"
-            android:hint="@string/apelido_dica"
-            android:inputType="textPersonName"
-            android:maxLength="15"
-            android:minHeight="48dp"
-            android:singleLine="true"
-            android:textColor="@color/ink"
-            android:textColorHint="@color/sub_ink" />
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-        <Button
-            android:id="@+id/btnSalvarApelido"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:backgroundTint="@color/tabuleiro"
-            android:text="@string/salvar" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/apelido"
+                android:textColor="@color/sub_ink"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/txtApelido"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ink"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnEditarPerfil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/tabuleiro"
+                android:text="@string/editar_perfil"
+                android:textColor="@color/white" />
+        </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
